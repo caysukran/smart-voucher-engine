@@ -1,0 +1,35 @@
+openapi: 3.1.0
+info:
+  title: Smart Voucher & Entitlement Rule Engine API
+  version: 1.0.0
+  description: Atomic QR voucher verification, daily/weekly quota enforcement & anti-double-spend API.
+paths:
+  /v1/vouchers/redeem:
+    post:
+      summary: Validate entitlement rules and atomically redeem a rotating QR token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nonce, beneficiaryId, merchantId, issuedAtMs]
+              properties:
+                nonce:
+                  type: string
+                  example: QR-982341-A
+                beneficiaryId:
+                  type: string
+                  example: USR-101
+                merchantId:
+                  type: string
+                  example: MRC-01
+                issuedAtMs:
+                  type: integer
+      responses:
+        "200":
+          description: Voucher atomically redeemed and recorded in immutable ledger
+        "409":
+          description: Replay rejected (TOKEN_ALREADY_CONSUMED) or quota exceeded
+        "422":
+          description: Token expired or outside operational service hours

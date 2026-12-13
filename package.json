@@ -1,0 +1,26 @@
+{
+  "name": "smart-voucher-engine",
+  "version": "1.0.0",
+  "description": "Enterprise Digital Entitlement, Quota & Anti-Double-Spend Business Rule Engine in TypeScript",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "demo": "npx tsx src/demo.ts",
+    "test": "npx tsx --test tests/ruleEngine.test.ts"
+  },
+  "keywords": [
+    "mis",
+    "business-rules-engine",
+    "typescript",
+    "idempotency",
+    "entitlement",
+    "backend-architecture"
+  ],
+  "author": "Şükran Çay (@caysukran)",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
